@@ -57,13 +57,13 @@ That `.aab` file is what you upload to Google Play.
 
 ### If the build fails
 
-- **"JAVA_HOME is not set" or "java not found":** the build needs the Java that comes with Android Studio. In PowerShell, run this, then try again in the same window:
+- **"JAVA_HOME is not set", "java not found" or "Unsupported class file major version":** the build needs Java 21. (Newer Android Studios bring Java 25, which is too new for this project's build tool.) Install it once with `winget install Microsoft.OpenJDK.21`, then in PowerShell run this (check the folder name under `C:\Program Files\Microsoft`), and try again in the same window:
 
   ```powershell
-  $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+  $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot"
   ```
 
-- **"SDK location not found":** open the project once in Android Studio (`npm run android:open`) and let it finish syncing. It writes the SDK's location for you.
+- **"SDK location not found":** open the project once in Android Studio (`npm run android:open`) and let it finish syncing. It writes the SDK's location for you. Or create `android/local.properties` yourself with one line, using forward slashes: `sdk.dir=C:/Users/you/AppData/Local/Android/Sdk`.
 - **"No android/keystore.properties found":** the build still finishes, but unsigned, and Google Play will refuse it. Go back to Step 1.
 - Anything else: ask Claude Code, pasting the error.
 

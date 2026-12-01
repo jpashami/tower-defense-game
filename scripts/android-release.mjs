@@ -19,7 +19,9 @@ if (!signed) {
   );
 }
 
-const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', [task], { cwd: android, stdio: 'inherit', shell: windows });
+// Full, quoted path: some Windows setups don't run programs from the current folder by bare name.
+const gradlew = join(android, windows ? 'gradlew.bat' : 'gradlew');
+const result = spawnSync(windows ? `"${gradlew}"` : gradlew, [task], { cwd: android, stdio: 'inherit', shell: windows });
 if (result.status !== 0) {
   console.error(
     '\nThe Android build did not finish. If it says Java or JAVA_HOME is missing, see\n' +
