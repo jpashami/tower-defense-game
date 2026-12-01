@@ -311,3 +311,7 @@ Copyright (C) 2026 jpashami and contributors.
 - **Levels and versions** you share as Creator codes or links are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **The Press Start 2P font** is by The Press Start 2P Project Authors (CodeMan38), under the SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
 - **Libraries** the game is built with are under licences that work with the GPL: [Phaser](https://phaser.io) (MIT), [Capacitor](https://capacitorjs.com) (MIT), [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) and Workbox (MIT), [Vite](https://vite.dev) (MIT) and [TypeScript](https://www.typescriptlang.org) (Apache-2.0, a build tool only, not part of the game).
+
+## Support
+
+This game is free, with no ads. If your family enjoys it, you can [buy me a coffee](https://buymeacoffee.com/pixelgame) ☕. More free games for kids: [Pixel Games](https://jpashami.github.io/).
