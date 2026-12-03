@@ -424,6 +424,11 @@ export class GameScene extends Phaser.Scene {
     else this.scene.start('Menu');
   }
 
+  /** How many towers stand on the map (the first-wave tutorial uses it). */
+  get towerCount(): number {
+    return this.towers.length;
+  }
+
   get isOver(): boolean {
     return this.phase === 'won' || this.phase === 'lost';
   }

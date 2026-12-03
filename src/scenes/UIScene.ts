@@ -298,6 +298,31 @@ export class UIScene extends Phaser.Scene {
       this.infoBody.setText(hint ? `${stats}\n\n${hint}` : `${def.description}\n\n${stats}`);
       return;
     }
+    // Before the first wave, teach the basics step by step.
+    if (gs.phase === 'build' && gs.waves.current === 0) {
+      const tap = gs.touchMode ? 'Tap' : 'Click';
+      this.infoTitle.setText('HOW TO PLAY');
+      this.infoBody.setText(
+        gs.towerCount === 0
+          ? `1. ${tap} a tower
+in the shop.
+
+2. ${tap} the
+grass next to
+the road to
+build it.`
+          : `Great! Build
+more, or ${tap.toLowerCase()}
+START WAVE.
+
+Towers shoot
+monsters on
+the road.
+${tap} a tower
+to upgrade.`,
+      );
+      return;
+    }
     const preview = gs.nextWavePreview();
     if (!preview) {
       this.infoTitle.setText('FINAL WAVE!');
